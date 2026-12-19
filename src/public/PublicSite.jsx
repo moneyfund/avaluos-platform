@@ -1,5 +1,4 @@
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import PublicLayout from './components/PublicLayout';
 import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
@@ -7,24 +6,23 @@ import PlatformPage from './pages/PlatformPage';
 import BusinessPage from './pages/BusinessPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import '../styles/publicSite.css';
 
-export default function PublicSite() {
-  const location = useLocation();
+const views = {
+  '/': HomePage,
+  '/servicios': ServicesPage,
+  '/plataforma': PlatformPage,
+  '/empresas': BusinessPage,
+  '/nosotros': AboutPage,
+  '/contacto': ContactPage,
+};
 
+export default function PublicSite({ path }) {
+  const Page = views[path];
   return (
-    <MotionConfig reducedMotion='user' transition={{ duration: .7, ease: [0.22, 1, 0.36, 1] }}>
+    <MotionConfig reducedMotion="user" transition={{ duration: .55, ease: [.22, 1, .36, 1] }}>
       <PublicLayout>
-        <AnimatePresence mode='wait' initial={false}>
-          <Routes location={location} key={location.pathname}>
-            <Route index element={<HomePage />} />
-            <Route path='servicios' element={<ServicesPage />} />
-            <Route path='plataforma' element={<PlatformPage />} />
-            <Route path='empresas' element={<BusinessPage />} />
-            <Route path='nosotros' element={<AboutPage />} />
-            <Route path='contacto' element={<ContactPage />} />
-            <Route path='*' element={<Navigate to='/' replace />} />
-          </Routes>
-        </AnimatePresence>
+        <Page />
       </PublicLayout>
     </MotionConfig>
   );

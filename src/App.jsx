@@ -1,4 +1,3 @@
-import { lazy, Suspense } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { History, Home, KeyRound, LogOut, MapPinned, Palette, ShieldCheck, Sparkles } from 'lucide-react';
 import TerrenoWorkspace from './features/avaluos/components/TerrenoWorkspace';
@@ -7,13 +6,23 @@ import HistoryPage from './features/history/HistoryPage';
 import PersonalizationPage from './features/personalization/PersonalizationPage';
 import AccessLanding from './auth/AccessLanding';
 import AuthGate from './auth/AuthGate';
-import { useAuth } from './auth/AuthContext';
+import { AuthProvider, useAuth } from './auth/AuthContext';
 import { TenantProvider, useTenant } from './tenants/TenantContext';
 import PlatformAdminGate from './platform/PlatformAdminGate';
 import PlatformAdminPage from './platform/PlatformAdminPage';
 import { isRootPlatformAdmin } from './platform/platformAdminAccess';
 
-const PublicSite = lazy(() => import('./public/PublicSite'));
+import './styles/navigation.css';
+import './styles/pdfControls.css';
+import './styles/persistence.css';
+import './styles/platformAdmin.css';
+import './styles/platformAdminManagement.css';
+import './styles/platformAdminFunctional.css';
+import './styles/accessLanding.css';
+import './styles/clientWorkspacePremium.css';
+import './styles/workspaceEnhancements.css';
+import './styles/valuationWorkbench.css';
+import './styles/platformAdminInternational.css';
 
 function TenantGate({ children }) {
   const { loading, tenantId, error, licenseActive, licenseExpired, licenseStatus } = useTenant();
@@ -152,13 +161,6 @@ function TenantWorkspaceRoute() {
   return <AuthGate><TenantProvider><TenantGate><AppWorkspace /></TenantGate></TenantProvider></AuthGate>;
 }
 
-function PublicSiteRoute() {
-  const location = useLocation();
-  const tenant = new URLSearchParams(location.search).get('tenant');
-  if (location.pathname === '/' && tenant) return <AccessLanding />;
-  return <Suspense fallback={<div className='public-route-loader'><img src='/avalnic-favicon.svg' alt='AVALNIC' /></div>}><PublicSite /></Suspense>;
-}
-
 function RoutedApp() {
   return <Routes>
     <Route path='/acceso' element={<AccessLanding />} />
@@ -166,10 +168,11 @@ function RoutedApp() {
     <Route path='/avaluos/*' element={<TenantWorkspaceRoute />} />
     <Route path='/historial' element={<TenantWorkspaceRoute />} />
     <Route path='/personalizacion' element={<TenantWorkspaceRoute />} />
-    <Route path='/*' element={<PublicSiteRoute />} />
+    <Route path='/' element={<AccessLanding />} />
+    <Route path='*' element={<Navigate to='/' replace />} />
   </Routes>;
 }
 
 export default function App() {
-  return <RoutedApp />;
+  return <AuthProvider><RoutedApp /></AuthProvider>;
 }

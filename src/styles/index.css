@@ -116,3 +116,7 @@ button { cursor: pointer; }
   .terrain-reset { width: 100%; justify-content: center; }
   .terrain-form-shell { border-radius: 18px; padding: 14px; }
 }
+
+html:has(.avalnic-public) { position: relative; }
+.av-loader { min-height: 100vh; display: grid; place-items: center; background: #f9fafb; }
+.av-loader img { width: 42px; }

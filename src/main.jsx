@@ -1,28 +1,25 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import App from './App';
-import { AuthProvider } from './auth/AuthContext';
+import { BrowserRouter, matchPath, useLocation } from 'react-router-dom';
+import { pages } from './public/site';
 import './styles/index.css';
-import './styles/navigation.css';
-import './styles/pdfControls.css';
-import './styles/persistence.css';
-import './styles/platformAdmin.css';
-import './styles/platformAdminManagement.css';
-import './styles/platformAdminFunctional.css';
-import './styles/accessLanding.css';
-import './styles/clientWorkspacePremium.css';
-import './styles/workspaceEnhancements.css';
-import './styles/valuationWorkbench.css';
-import './styles/platformAdminInternational.css';
-import './styles/publicSite.css';
+
+const Portal = lazy(() => import('./App'));
+const PublicSite = lazy(() => import('./public/PublicSite'));
+
+function Entry() {
+  const { pathname, search } = useLocation();
+  // Los enlaces de organización siguen abriendo el acceso con su propia identidad.
+  const tenantAccess = pathname === '/' && new URLSearchParams(search).get('tenant');
+  const page = !tenantAccess && pages.find(({ path }) => matchPath(path, pathname));
+
+  return <Suspense fallback={<div className="av-loader" role="status"><img src="/images/simbolo.webp" alt="Cargando AVALNIC" /></div>}>
+    {page ? <PublicSite path={page.path} /> : <Portal />}
+  </Suspense>;
+}
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
-    </BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Entry /></BrowserRouter>
   </React.StrictMode>,
 );
