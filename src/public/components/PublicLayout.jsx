@@ -20,8 +20,8 @@ export function usePageMeta(title, description) {
 
 function Brand({ onClick }) {
   return <Link to="/" className="av-brand" aria-label="AVALNIC, inicio" onClick={onClick}>
-    <img src="/images/simbolo.webp" width="42" height="44" alt="" />
-    <img src="/images/avalnic.webp" width="136" height="21" alt="AVALNIC" />
+    <img src="/avalnic-mark.svg" width="42" height="44" alt="" />
+    <img src="/avalnic-wordmark.svg" width="136" height="21" alt="AVALNIC" />
   </Link>;
 }
 

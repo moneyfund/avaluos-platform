@@ -13,7 +13,7 @@ function Entry() {
   const tenantAccess = pathname === '/' && new URLSearchParams(search).get('tenant');
   const page = !tenantAccess && pages.find(({ path }) => matchPath(path, pathname));
 
-  return <Suspense fallback={<div className="av-loader" role="status"><img src="/images/simbolo.webp" alt="Cargando AVALNIC" /></div>}>
+  return <Suspense fallback={<div className="av-loader" role="status"><img src="/avalnic-mark.svg" alt="Cargando AVALNIC" /></div>}>
     {page ? <PublicSite path={page.path} /> : <Portal />}
   </Suspense>;
 }

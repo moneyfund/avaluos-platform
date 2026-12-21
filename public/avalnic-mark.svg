@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="144" viewBox="533 223 352 368" role="img" aria-labelledby="title">
+  <title id="title">AVALNIC — isotipo</title>
+  <defs>
+    <linearGradient id="navy" x1="628" y1="224" x2="816" y2="591" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102033"/>
+      <stop offset=".57" stop-color="#112236"/>
+      <stop offset="1" stop-color="#102033"/>
+    </linearGradient>
+    <linearGradient id="goldBand" x1="534" y1="586" x2="695" y2="350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#79582F"/>
+      <stop offset=".22" stop-color="#987444"/>
+      <stop offset=".48" stop-color="#C3A169"/>
+      <stop offset=".77" stop-color="#E6C88E"/>
+      <stop offset="1" stop-color="#FBEDC8"/>
+    </linearGradient>
+    <linearGradient id="goldTower" x1="724" y1="224" x2="816" y2="439" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D1AB70"/>
+      <stop offset=".26" stop-color="#F3DDB0"/>
+      <stop offset=".51" stop-color="#E1C38C"/>
+      <stop offset=".79" stop-color="#C9A975"/>
+      <stop offset="1" stop-color="#B39360"/>
+    </linearGradient>
+    <linearGradient id="goldSmall" x1="845" y1="404" x2="883" y2="591" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3DDB0"/>
+      <stop offset=".31" stop-color="#DFC18A"/>
+      <stop offset=".65" stop-color="#C0A06B"/>
+      <stop offset="1" stop-color="#A38455"/>
+    </linearGradient>
+    <linearGradient id="bevel" x1="0" y1="224" x2="0" y2="591" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E0C9A0"/>
+      <stop offset=".22" stop-color="#FEF6D5"/>
+      <stop offset=".58" stop-color="#C7B096"/>
+      <stop offset="1" stop-color="#898074"/>
+    </linearGradient>
+    <linearGradient id="smallBevel" x1="0" y1="403" x2="0" y2="591" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1EADB"/>
+      <stop offset=".4" stop-color="#C9A975"/>
+      <stop offset="1" stop-color="#87683F"/>
+    </linearGradient>
+  </defs>
+  <g id="isotipo">
+    <!-- Left ascending navy face and the narrow vertical tower. -->
+    <path fill="url(#navy)" d="M719.5 224 628 312 628 403 701 336.5 701 591 719.5 591Z"/>
+    <path d="M718.7 225.1 628.8 312.4V401.2L700.3 336.5M701.8 590.2H718.7" fill="none" stroke="#66707C" stroke-width="1.4" stroke-linejoin="miter"/>
+    <!-- Original gold diagonal. -->
+    <path fill="url(#goldBand)" d="M534 498 695 349.5 695 437.5 534 586.5Z"/>
+    <!-- Central face, split diagonally in gold and navy. -->
+    <path fill="url(#navy)" d="M724 224 816 312 816 591 724 591Z"/>
+    <path fill="url(#goldTower)" d="M724 224 816 312 816 439.5 724 351.5Z"/>
+    <path d="M815.2 439.5V590.2H728" fill="none" stroke="#66707C" stroke-width="1.4" stroke-linejoin="miter"/>
+    <!-- Narrow metallic facets visible in the original mark. -->
+    <path fill="url(#bevel)" d="M716.5 227 719.5 224 719.5 591 716.5 591Z"/>
+    <path fill="url(#bevel)" d="M724 224 727 227 727 591 724 591Z"/>
+    <!-- Smaller right-hand tower, navy side and gold face. -->
+    <path fill="#102033" d="M834.5 404.5 842 414.5 842 591 834.5 591Z"/>
+    <path fill="url(#goldSmall)" d="M845 403.5 883.5 439 883.5 591 845 591Z"/>
+    <path fill="url(#smallBevel)" d="M845 403.5 848 406.3 848 591 845 591Z"/>
+  </g>
+</svg>
