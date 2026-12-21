@@ -18,7 +18,7 @@ const steps = [
   {
     title: 'Recibe tu informe',
     details: 'El informe en PDF reúne la descripción del inmueble, las fotografías disponibles, el rango de valor estimado y los factores que explican el resultado.',
-    photo: 'planos', alt: 'Profesionales revisando la documentación de una vivienda',
+    photo: 'planos', alt: 'Revisión de planos y medidas de una vivienda',
   },
 ];
 

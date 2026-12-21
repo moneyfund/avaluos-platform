@@ -11,7 +11,7 @@ const scenes = [
   {
     photo: 'viviendas',
     label: 'Avalúos inmobiliarios en Nicaragua',
-    top: 'Conoce el valor', bottom: 'de tu', accent: 'propiedad.',
+    top: 'Conoce el valor de', accent: 'tu propiedad.',
     description: 'Recibe un informe técnico que explica cuánto vale tu vivienda o terreno y qué factores influyen en su valor.',
     action: 'Solicitar avalúo', to: '/contacto',
   },
@@ -84,8 +84,8 @@ function Cover() {
 
 const categories = [
   [House, 'Viviendas', 'Terreno y construcción', 'fachada', '/servicios?tipo=vivienda'],
-  [LandPlot, 'Terrenos', 'Ubicación y entorno', 'terrenos', '/servicios?tipo=terreno'],
-  [Building2, 'Empresas', 'Plataforma para equipos', 'empresas', '/empresas'],
+  [LandPlot, 'Terrenos', 'Ubicación y entorno', 'terrenos-card', '/servicios?tipo=terreno'],
+  [Building2, 'Empresas', 'Plataforma para equipos', 'empresas-card', '/empresas'],
 ];
 
 function ServiceCards() {
@@ -128,8 +128,8 @@ export default function HomePage() {
     </section>
     <section className="av-wrap av-section av-country">
       <Reveal className="av-country-image">
-        <Photo name="leon" alt="Tejados de la ciudad de León con volcanes al fondo" sizes="(max-width: 740px) 100vw, 52vw" />
-        <span>León, Nicaragua</span>
+        <Photo name="managua" alt="Vista aérea del centro histórico de Managua y el lago Xolotlán" sizes="(max-width: 740px) 100vw, 52vw" />
+        <span>Managua, Nicaragua</span>
       </Reveal>
       <Reveal delay={.08}>
         <p className="av-kicker">Sobre AVALNIC</p>

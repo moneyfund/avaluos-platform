@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
-// Points on the actual eaves and terrace, in half-resolution photo coordinates.
+// Points on the new residential photo’s roof and carport, in half-resolution photo coordinates.
 // The photo and the transparent canvas share the same crop and camera transform.
 const edges = [
-  [[525, 250], [675, 308], [675, 351]],
-  [[506, 390], [851, 309], [979, 384], [979, 552]],
-  [[506, 414], [850, 352], [850, 555], [511, 532]],
+  [[90, 96], [540, 222], [578, 195], [818, 271]],
+  [[627, 393], [884, 339], [1085, 388], [1024, 416]],
+  [[744, 412], [789, 596], [805, 592], [762, 407]],
 ];
 
 export default function MeasureLight() {

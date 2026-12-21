@@ -4,11 +4,11 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
 
-const responsivePhotos = new Set(['viviendas', 'terrenos', 'empresas', 'interior', 'nicaragua', 'leon']);
+const responsivePhotos = new Set(['viviendas', 'terrenos', 'empresas', 'interior', 'nicaragua', 'leon', 'managua']);
 
 export function Photo({ name, alt = '', eager = false, priority = eager ? 'high' : 'auto', sizes = '100vw', className }) {
   const src = '/images/' + name;
-  const width = ['leon', 'interior'].includes(name) ? 1440 : 2200;
+  const width = ['leon', 'managua', 'interior'].includes(name) ? 1440 : 2200;
   return <img
     className={className}
     src={src + '.webp'}
